@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todoリストアプリケーション</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="site-header">
+            <div class="logo-display">
+                <a href="./index.html" class="Todo">Todo</a>
+            </div>
+            <nav class="nav-display">
+                <ul class="list-nav-display">
+                    <li><a href="./service.html">利用規約</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- ヘッダー終了 -->
+    <main>
+        <div class="remain-task">
+            <p>未達成タスク：残り<span id="remain-task">0</span>件</p>
+        </div>
+        <!-- カレンダーはじめ -->
+        <div id="calendar" class="calendar">
+            <div class="calendar-header">
+                <button id="prevMonth">前の月</button>
+                <h2 id="monthYear"></h2>
+                <button id="nextMonth">次の月</button>
+            </div>
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th class="sunday">日</th>
+                        <th>月</th>
+                        <th>火</th>
+                        <th>水</th>
+                        <th>木</th>
+                        <th>金</th>
+                        <th class="saturday">土</th>
+                    </tr>
+                </thead>
+                <tbody id="calendarBody"></tbody>
+            </table>
+        </div>
+        <!-- カレンダー終わり -->
+        <!-- 警告文モーダル -->
+        <div class="warning-modal" id="warning-modal">
+            <div class="warning-content">
+                <h2> 重要なお知らせ</h2>
+                <div class="warning-text">
+                    <p>このアプリは学習目的で作成されたものです。</p>
+                    <p>以下の点にご注意ください：</p>
+                    <ul>
+                        <li>データはブラウザのLocalStorageに保存されます．パスワードや住所，名前などの個人を特定できる情報を入れないでください</li>
+                        <li>ブラウザのデータを削除するとタスクが失われます</li>
+                        <li>このアプリは開発段階などで予期できない不具合があるかもしれません．</li>
+                        <li>このアプリは個人使用を想定しています．</li>
+                        <li style="color: red; font-weight: bold;">このアプリを使用したことによって生じた直接的，間接的損害，データの損失，機会損失について，開発者は一切の責任を負いません．</li>
+                    </ul>
+                    <p>アプリを使用することで、これらの条件に同意したものとみなします。</p>
+                </div>
+                <button id="warning-ok-btn" class="warning-btn">了解しました</button>
+            </div>
+        </div>
+
+        <!-- モーダルウィンドウ -->
+        <div class="modal" id="modal-id">
+            <div class="modal-content">
+                <div id="selected"></div>
+                <div id="todo-container">
+                    <!-- Todoリスト入力欄 -->
+                    <div id="inputform">
+                        <div class="input-text">
+                            <input type="text" id="input-todo" class="input-form" placeholder="タスクを入力してください">
+                            <input type="datetime-local" id="datetime">
+                            <button id="todo-click" onclick="addTodo()">追加</button>
+                            <button id="deleteAllTasksButton" class="delete-btn">削除</button>
+                        </div>
+                        <ul id="todolist"></ul>
+                    </div>
+                    <!-- 完了したタスク -->
+                </div>
+
+            </div>
+        </div>
+        <div class="move-content">
+            <div id="completed" class="completed-task">
+                <p>完了したタスク</p>
+                <ul id="todo-trash"></ul>
+            </div>
+            <!-- 失敗したタスク -->
+            <div id="deadline-box" class="deadline-task">
+                <p>失敗したタスク</p>
+                <ul id="deadline-tasks"></ul>
+            </div>
+        </div>
+    </main>
+    <script src="./app.js"></script>
+</body>
+
+</html>

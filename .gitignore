@@ -1,0 +1,12 @@
+# システムファイル
+.DS_Store
+Thumbs.db
+
+# エディタファイル
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ログファイル
+*.log
